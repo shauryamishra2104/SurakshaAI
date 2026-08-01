@@ -34,84 +34,75 @@ India registered 1.14 million cybercrime complaints in 2023 — a 60% jump from 
 | **Audit Logging** | Middleware logging every request for evidentiary auditability |
 
 ## Repository Structure
-
+```
 SurakshaAI/
 │
 ├── backend/
-│ ├── main.py # FastAPI entrypoint, mounts all routers
-│ ├── auth.py # officer authentication
-│ ├── officers.py # officer records
-│ ├── requirements.txt
-│ │
-│ ├── routes/
-│ │ ├── auth.py
-│ │ ├── scam.py # digital arrest scam detection endpoints
-│ │ ├── currency.py # currency authenticity + denomination scan
-│ │ ├── graph.py # fraud network graph endpoints
-│ │ ├── geospatial.py # hotspot/patrol priority endpoints
-│ │ ├── citizen.py # citizen RAG chatbot endpoints
-│ │ ├── websocket.py # live alert feed
-│ │ └── whatsapp.py # WhatsApp bot webhook
-│ │
-│ ├── utils/
-│ │ ├── scam_engine.py # two-layer scam scoring engine
-│ │ ├── graph_agent.py # graph construction + clustering
-│ │ ├── geo_query_engine.py # hotspot lookup + patrol recommendations
-│ │ ├── rag_engine.py # citizen chatbot retrieval logic
-│ │ ├── train_currency_model.py
-│ │ ├── prepare_currency_data.py
-│ │ └── auth.py # JWT token creation/validation
-│ │
-│ ├── models/
-│ │ └── schemas.py # Pydantic response models
-│ │
-│ ├── middleware/
-│ │ └── audit_log.py # request audit trail middleware
-│ │
-│ ├── scripts/
-│ │ ├── clean_and_rebuild.py
-│ │ ├── currency_copy.py
-│ │ ├── prep_denom.py # denomination dataset prep
-│ │ └── split_dataset.py
-│ │
-│ ├── whatsapp_bot/
-│ │ ├── whatsapp_bot.py
-│ │ ├── embed_and_store.py
-│ │ └── generate_verdict.py
-│ │
-│ ├── data/
-│ │ ├── currency_model.pt # genuine/fake authenticity classifier
-│ │ ├── geospatial_data.json
-│ │ ├── chunks.json / chunks_map.json / index.faiss # RAG vector store
-│ │ ├── safe_scenarios.json
-│ │ └── graph/
-│ │ ├── accounts_nodes.csv
-│ │ ├── account_network_edges.csv
-│ │ ├── account_linkages.csv
-│ │ ├── device_fingerprints.csv
-│ │ ├── call_records.csv
-│ │ └── victim_reports.csv
-│ │
-│ ├── chroma_db/ # ChromaDB persistent vector store (RAG)
-│ ├── logs/
-│ │ └── audit_log.jsonl
-│ └── yolov8c-clas.pt
+│   ├── main.py                     # FastAPI entrypoint, mounts all routers
+│   ├── auth.py                     # officer authentication
+│   ├── officers.py                 # officer records
+│   ├── requirements.txt
+│   │
+│   ├── routes/
+│   │   ├── auth.py
+│   │   ├── scam.py                 # digital arrest scam detection endpoints
+│   │   ├── currency.py             # currency authenticity + denomination scan
+│   │   ├── graph.py                # fraud network graph endpoints
+│   │   ├── geospatial.py           # hotspot/patrol priority endpoints
+│   │   ├── citizen.py              # citizen RAG chatbot endpoints
+│   │   ├── websocket.py            # live alert feed
+│   │   └── whatsapp.py             # WhatsApp bot webhook
+│   │
+│   ├── utils/
+│   │   ├── scam_engine.py          # two-layer scam scoring engine
+│   │   ├── graph_agent.py          # graph construction + clustering
+│   │   ├── geo_query_engine.py     # hotspot lookup + patrol recommendations
+│   │   ├── rag_engine.py           # citizen chatbot retrieval logic
+│   │   ├── train_currency_model.py
+│   │   ├── prepare_currency_data.py
+│   │   └── auth.py                 # JWT token creation/validation
+│   │
+│   ├── models/
+│   │   └── schemas.py              # Pydantic response models
+│   │
+│   ├── middleware/
+│   │   └── audit_log.py            # request audit trail middleware
+│   │
+│   ├── scripts/
+│   │   ├── clean_and_rebuild.py
+│   │   ├── currency_copy.py
+│   │   ├── prep_denom.py           # denomination dataset prep
+│   │   └── split_dataset.py
+│   │
+│   ├── whatsapp_bot/
+│   │   ├── whatsapp_bot.py
+│   │   ├── embed_and_store.py
+│   │   └── generate_verdict.py
+│   │
+│   ├── data/
+│   │   ├── currency_model.pt       # genuine/fake authenticity classifier
+│   │   ├── geospatial_data.json
+│   │   ├── chunks.json / chunks_map.json / index.faiss   # RAG vector store
+│   │   ├── safe_scenarios.json
+│   │   └── graph/
+│   │       ├── accounts_nodes.csv
+│   │       ├── account_network_edges.csv
+│   │       ├── account_linkages.csv
+│   │       ├── device_fingerprints.csv
+│   │       ├── call_records.csv
+│   │       └── victim_reports.csv
+│   │
+│   ├── chroma_db/                  # ChromaDB persistent vector store (RAG)
+│   ├── logs/
+│   │   └── audit_log.jsonl
+│   └── yolov8c-clas.pt
 │
-├── chroma_db/ # top-level vector store (shared/legacy)
+├── chroma_db/                      # top-level vector store (shared/legacy)
 ├── frontend/
-│ ├── index.html # landing page — citizen/officer split
-│ ├── login.html # officer JWT login
-│ ├── citizen.html # citizen dashboard
-│ ├── officer.html # officer command centre
-│ ├── counterfeit.html # currency scanner UI
-│ ├── script.js
-│ └── style.css
-│
-├── logs/
-│ └── audit_log.jsonl
-│
-├── yolov8s-cls.pt # base currency classification model
-└── README.md
+│   ├── index.html                  # landing page — citizen/officer split
+│   ├── login.html                  #
+
+```
 
 ## Tech Stack
 
